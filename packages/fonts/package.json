@@ -3,7 +3,7 @@
     "version": "1.0.0",
     "private": false,
     "author": "Natiq",
-    "description": "Yakad quran fonts",
+    "description": "Yakad fonts for Quranic text, historical Arabic scripts, and verified world-language coverage",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "keywords": [
@@ -17,7 +17,7 @@
         "url": "git+https://github.com/natiq-foundation/yakad.git",
         "directory": "packages/fonts"
     },
-    "license": "MIT",
+    "license": "SEE LICENSE IN FONTS.md",
     "bugs": {
         "url": "https://github.com/natiq-foundation/yakad/issues"
     },

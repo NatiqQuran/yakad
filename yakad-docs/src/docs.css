@@ -1,0 +1,41 @@
+.yakad-logo {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.yakad-docs-brand {
+    color: inherit;
+    text-decoration: none;
+}
+
+.yakad-docs-submenu {
+    padding-inline-start: 0.75rem;
+}
+
+.yakad-docs-code,
+.yakad-docs-tree {
+    margin: 0;
+    overflow: auto;
+    white-space: pre;
+    tab-size: 4;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--md-sys-color-on-surface);
+}
+
+.yakad-docs-code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.yakad-docs-inline-code {
+    padding: 0.1em 0.4em;
+    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+}

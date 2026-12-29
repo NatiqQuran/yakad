@@ -1,6 +1,7 @@
 # Exclude everything except essential files
 /src/
 /tests/
+/scripts/
 /*.ts
 /dist/
 tsconfig.json

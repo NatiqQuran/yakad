@@ -62,7 +62,7 @@
     "@radix-ui/react-switch": "^1.2.6",
     "@radix-ui/react-tooltip": "^1.2.8",
     "@yakad/lib": "1.0.32",
-    "@yakad/symbols": "1.0.43",
+    "@yakad/symbols": "1.0.44",
     "@yakad/use-interactions": "1.0.0",
     "class-variance-authority": "^0.7.1",
     "classnames": "2.5.1"

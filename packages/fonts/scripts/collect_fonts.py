@@ -13,6 +13,7 @@ import json
 import sys
 import re
 import shutil
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -22,11 +23,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
-CACHE = Path("/tmp/yakad-fonts-build")
+CACHE = Path(tempfile.gettempdir()) / "yakad-fonts-build"
 LANG_DIR = CACHE / "lang-main" / "Lib" / "gflanguages" / "data" / "languages"
-GF_META = Path(
-    "/home/Ekiuse/.grok/agent-host-daemon/projects/home-Ekiuse-Documents-yakad/agent-tools/c6572acf-9317-4217-9623-5167c8deebd9.txt"
-)
+LANG_ARCHIVE_URL = "https://github.com/googlefonts/lang/archive/refs/heads/main.zip"
+GF_META = CACHE / "google-fonts-metadata.json"
+GF_META_URL = "https://fonts.google.com/metadata/fonts"
 
 UA = {"User-Agent": "YakadFontsCollector/1.0"}
 
@@ -558,8 +559,19 @@ def covers(font: dict, language: dict) -> bool:
     return all(ord(char) in codepoints for char in required if not char.isspace())
 
 
+def ensure_language_sources() -> None:
+    if not GF_META.exists():
+        fetch(GF_META_URL, GF_META)
+    if not LANG_DIR.exists():
+        archive = CACHE / "lang-main.zip"
+        fetch(LANG_ARCHIVE_URL, archive)
+        with zipfile.ZipFile(archive) as zipped:
+            zipped.extractall(CACHE)
+
+
 def collect_languages() -> dict:
-    families = json.loads(GF_META.read_text())["familyMetadataList"]
+    ensure_language_sources()
+    families = json.loads(GF_META.read_text(encoding="utf-8"))["familyMetadataList"]
     usable = [
         family
         for family in families

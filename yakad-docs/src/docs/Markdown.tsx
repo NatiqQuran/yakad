@@ -19,7 +19,6 @@ import {
 import { Button } from "@yakad/ui/client"
 import type { Block, Inline, ListEntry } from "./markdown"
 import { resolveDocLink } from "../registry"
-import "./docs.css"
 
 const headingVariants = ["h1", "h2", "h3", "h4", "h5", "h6"] as const
 

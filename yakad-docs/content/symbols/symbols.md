@@ -18,6 +18,8 @@ Supported `icon` values:
 
 `filled` selects the filled drawing. `size` accepts a number or an icon size key.
 
+The icons use the Yakad UI `on-surface` color, so they follow the light or dark theme. Pass `fill` to use a custom color.
+
 ## Spinner
 
 ```tsx

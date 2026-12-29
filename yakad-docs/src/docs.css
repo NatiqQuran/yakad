@@ -24,6 +24,12 @@
     color: var(--md-sys-color-on-surface);
 }
 
+.yakad-docs-code:focus-visible,
+.yakad-docs-tree:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+}
+
 .yakad-docs-code-bar {
     display: flex;
     align-items: center;
@@ -38,4 +44,6 @@
     color: var(--md-sys-color-on-surface);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.9em;
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
 }

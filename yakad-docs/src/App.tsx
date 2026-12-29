@@ -51,7 +51,6 @@ function SideNav({ current, onNavigate }: { current: string; onNavigate?: () => 
                                 selected={activeGroup?.id === group.id}
                                 interactive
                                 trailing={<span aria-hidden="true">{expanded ? "▾" : "▸"}</span>}
-                                aria-expanded={expanded}
                                 onClick={() => setOpenGroup(expanded ? "" : group.id)}
                             />
                         </List>
@@ -191,6 +190,7 @@ function Layout() {
                 <Route path="/" element={<HomeView />} />
                 <Route path="/docs" element={<Navigate to="/docs/template/overview" replace />} />
                 <Route path="/docs/:packageId/:slug" element={<DocView />} />
+                <Route path="*" element={<DocView />} />
             </Routes>
             {compact ? (
                 <NavigationDrawer open={drawerOpen} onOpenChange={setDrawerOpen} title="Documentation" side="start" size="medium">

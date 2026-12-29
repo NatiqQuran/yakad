@@ -5,7 +5,7 @@
 ```tsx
 import { Flag } from "@yakad/symbols"
 
-<Flag code="ir" size="medium" />
+<Flag code="IR" size="medium" />
 ```
 
 ## Props

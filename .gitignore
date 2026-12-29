@@ -61,6 +61,9 @@ jspm_packages/
 # Optional npm cache directory
 .npm
 
+# Python bytecode
+__pycache__/
+
 # Optional eslint cache
 .eslintcache
 

@@ -1,4 +1,4 @@
-function MakkahOutlined() {
+function MakkahOutlined({ style, ...restProps }: React.SVGProps<SVGSVGElement>) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -6,13 +6,14 @@ function MakkahOutlined() {
             height="24px"
             viewBox="0 0 24 24"
             version="1.1"
+            {...restProps}
             style={{
                 shapeRendering: "geometricPrecision",
                 textRendering: "geometricPrecision",
                 fillRule: "evenodd",
                 clipRule: "evenodd",
+                ...style,
             }}
-            fill="white"
         >
             <g id="Layer_x0020_1">
                 <metadata id="CorelCorpID_0Corel-Layer" />

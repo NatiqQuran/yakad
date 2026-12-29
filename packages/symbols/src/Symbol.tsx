@@ -1,3 +1,5 @@
+import classNames from "classnames";
+import styles from "./public/css/Symbol.module.css";
 import MadinehOutlined from "./symbols/MadinehOutlined";
 import MadinehFilled from "./symbols/MadinehFilled";
 import MakkahOutlined from "./symbols/MakkahOutlined";
@@ -25,6 +27,7 @@ export default function Symbol({
     icon,
     filled = false,
     size,
+    className,
     ...restProps
 }: SymbolProps) {
     const SelectedIcon = filled ? Icons[icon].filled : Icons[icon].outlined;
@@ -36,5 +39,11 @@ export default function Symbol({
         }
         : {};
 
-    return <SelectedIcon {...sizeProps} {...restProps} />;
+    return (
+        <SelectedIcon
+            {...sizeProps}
+            {...restProps}
+            className={classNames(restProps.fill === undefined && styles.symbol, className)}
+        />
+    );
 }

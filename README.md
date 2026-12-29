@@ -9,12 +9,16 @@ This project is organized as a monorepo with the following packages:
 ```
 yakad/
 ├── packages/
-│   ├── lib/          # Core utilities and helpers
-│   ├── symbols/      # Material Design icons and symbols
-│   ├── ui/           # React UI components
-│   └── x/            # Advanced/extreme components
-├── .github/          # GitHub workflows and templates
-└── docs/             # Documentation (coming soon)
+│   ├── lib/                 # Core utilities and helpers
+│   ├── symbols/             # Material Design icons and symbols
+│   ├── ui/                  # React UI components
+│   ├── fonts/               # Quran fonts
+│   ├── sync/                # Template file synchronization
+│   └── use-interactions/    # Interaction hooks
+├── yakad-docs/              # Documentation website
+├── yakad-template/
+│   └── yrt/                 # Yakad React Template
+├── .github/                 # GitHub workflows and templates
 ```
 
 ## 🚀 Quick Start

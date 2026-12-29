@@ -1,0 +1,9 @@
+.symbol {
+    fill: var(--md-sys-color-on-surface, #000);
+}
+
+:global(.dark) .symbol,
+:global([data-yakad-theme="dark"]) .symbol,
+:global([data-theme="dark"]) .symbol {
+    fill: var(--md-sys-color-on-surface, #fff);
+}

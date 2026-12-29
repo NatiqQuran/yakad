@@ -1,4 +1,4 @@
-function MakkahFilled() {
+function MakkahFilled({ style, ...restProps }: React.SVGProps<SVGSVGElement>) {
     return (
         <svg xmlns="http://www.w3.org/2000/svg" xmlSpace="preserve"
             width="24px"
@@ -6,12 +6,14 @@ function MakkahFilled() {
             version="1.1"
             viewBox="0 0 24 24"
             xmlnsXlink="http://www.w3.org/1999/xlink"
+            {...restProps}
             style={{
                 shapeRendering: "geometricPrecision",
                 textRendering: "geometricPrecision",
                 imageRendering: "auto",
                 fillRule: "evenodd",
-                clipRule: "evenodd"
+                clipRule: "evenodd",
+                ...style
             }}
         >
             <g id="Layer_x0020_1">

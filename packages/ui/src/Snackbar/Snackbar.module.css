@@ -2,7 +2,7 @@
     position: fixed;
     z-index: 1200;
     inset-inline: 1rem;
-    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom), var(--yakad-snackbar-bottom-offset, 0px));
     display: flex;
     flex-direction: column;
     align-items: center;

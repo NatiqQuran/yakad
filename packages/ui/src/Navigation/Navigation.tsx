@@ -30,6 +30,7 @@ export type NavigationBarProps = Omit<
     Omit<VariantProps<typeof navigationBarVariants>, "orientation"> & {
         orientation?: NavigationBarOrientation;
         labelVisibility?: "always" | "selected" | "never";
+        itemLayout?: "vertical" | "horizontal";
         "data-size"?: string;
         children: ReactNode;
     };
@@ -40,6 +41,7 @@ const NavigationBar = forwardRef<HTMLElement, NavigationBarProps>(
         {
             orientation = "horizontal",
             labelVisibility = "always",
+            itemLayout = "vertical",
             className,
             children,
             ...props
@@ -51,6 +53,7 @@ const NavigationBar = forwardRef<HTMLElement, NavigationBarProps>(
                 {...props}
                 ref={ref}
                 data-orientation={orientation}
+                data-item-layout={orientation === "horizontal" ? itemLayout : "vertical"}
                 data-label-visibility={labelVisibility}
                 className={navigationBarVariants({
                     orientation,
@@ -129,18 +132,17 @@ const NavigationBarItem = forwardRef<
                         className,
                     ].filter(Boolean).join(" ")}
                 >
-                    <span
-                        className={styles.activeIndicator}
-                        aria-hidden="true"
-                    />
+                    <span className={styles.iconSlot}>
+                        <span
+                            className={styles.activeIndicator}
+                            aria-hidden="true"
+                        >
+                            <span className={styles.stateLayer} />
+                        </span>
 
-                    <span
-                        className={styles.stateLayer}
-                        aria-hidden="true"
-                    />
-
-                    <span className={styles.icon}>
-                        {icon}
+                        <span className={styles.icon}>
+                            {icon}
+                        </span>
                     </span>
 
                     <span className={styles.label}>

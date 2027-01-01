@@ -2,9 +2,8 @@
     box-sizing: border-box;
     display: flex;
     flex-shrink: 0;
-    border-radius: var(--md-comp-navigation-bar-common-container-shape);
+    border-radius: 0;
     background-color: var(--md-comp-navigation-bar-common-container-color);
-    box-shadow: var(--md-comp-navigation-bar-common-container-elevation);
     color: var(--md-sys-color-on-surface);
 }
 
@@ -33,6 +32,15 @@
     flex-direction: row;
 }
 
+.horizontal[data-item-layout="horizontal"] .list {
+    justify-content: center;
+    gap: 0;
+}
+
+.horizontal[data-item-layout="horizontal"] .listItem {
+    flex: 0 0 auto;
+}
+
 .vertical .list {
     flex-direction: column;
     align-items: center;
@@ -58,10 +66,9 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: var(--md-comp-navigation-bar-common-item-active-indicator-icon-label-space);
+    gap: calc(var(--md-comp-navigation-bar-common-item-active-indicator-icon-label-space) * 1px);
     padding: 0;
     border: 0;
-    outline: none;
     color: inherit;
     background: transparent;
     text-decoration: none;
@@ -71,6 +78,20 @@
 
 .vertical .item {
     flex: 0 0 auto;
+}
+
+.horizontal[data-item-layout="horizontal"] .item {
+    flex-direction: row;
+    gap: calc(var(--md-comp-navigation-bar-horizontal-active-indicator-icon-label-space) * 1px);
+    padding-inline: calc(var(--md-comp-navigation-bar-horizontal-active-indicator-leading-space) * 1px);
+}
+
+.iconSlot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .activeIndicator {
@@ -88,14 +109,19 @@
         background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
 }
 
-.horizontal .activeIndicator {
-    width: calc(100% - var(--md-comp-navigation-bar-horizontal-active-indicator-leading-space) - var(--md-comp-navigation-bar-horizontal-active-indicator-trailing-space));
-    height: var(--md-comp-navigation-bar-horizontal-active-indicator-height);
+.horizontal .activeIndicator,
+.vertical .activeIndicator {
+    width: calc(var(--md-comp-navigation-bar-vertical-active-indicator-width) * 1px);
+    height: calc(var(--md-comp-navigation-bar-vertical-active-indicator-height) * 1px);
 }
 
-.vertical .activeIndicator {
-    width: var(--md-comp-navigation-bar-vertical-active-indicator-width);
-    height: var(--md-comp-navigation-bar-vertical-active-indicator-height);
+.horizontal[data-item-layout="horizontal"] .iconSlot {
+    position: static;
+}
+
+.horizontal[data-item-layout="horizontal"] .activeIndicator {
+    width: 100%;
+    height: calc(var(--md-comp-navigation-bar-horizontal-active-indicator-height) * 1px);
 }
 
 .item:hover .activeIndicator {
@@ -116,7 +142,7 @@
     z-index: 1;
     inset: 0;
     display: block;
-    border-radius: var(--md-comp-navigation-bar-common-item-active-indicator-shape);
+    border-radius: inherit;
     background-color: transparent;
     opacity: 0;
     pointer-events: none;
